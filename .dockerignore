@@ -1,0 +1,12 @@
+.git
+.github
+.gitignore
+README.md
+# Documentation only: never part of the image.
+docs/
+*.sif
+out/
+results/
+__pycache__/
+node_modules/
+CLAUDE.md

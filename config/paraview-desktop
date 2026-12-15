@@ -1,0 +1,36 @@
+#!/bin/sh
+# paraview-desktop - start ParaView the way this desktop does. The entrypoint
+# starts it with the session; the desktop menu's ParaView starts it again
+# after it was closed. Arguments are passed on (a data file, --state=...).
+#
+#   - in the working directory ($OSP_WORK_DIR, the job directory under OSP's
+#     run profile), so its file dialogs start where the user's data is;
+#   - --no-mpi: the GUI needs no MPI, and must not start MPI's helpers;
+#   - its main window maximized, once it appears.
+#
+# `exec`, so this process becomes ParaView's launcher
+# (/opt/paraview/bin/paraview, which runs paraview-real and waits for it) and
+# stays in the foreground: the kernel reports it as `paraview`.
+cd "${OSP_WORK_DIR:-$PWD}" 2>/dev/null || true
+
+# The maximize: fluxbox follows the EWMH hints wmctrl sends. A detached
+# background process in this process group, so the session's end stops it
+# with ParaView; it gives up after a minute.
+if command -v wmctrl >/dev/null 2>&1; then
+    (
+        (
+            i=0
+            while [ "$i" -lt 300 ]; do
+                if wmctrl -l 2>/dev/null | grep -q ' ParaView'; then
+                    sleep 0.5
+                    wmctrl -r ParaView -b add,maximized_vert,maximized_horz
+                    exit 0
+                fi
+                i=$((i + 1))
+                sleep 0.2
+            done
+        ) &
+    ) </dev/null >/dev/null 2>&1
+fi
+
+exec /opt/paraview/bin/paraview --no-mpi "$@"

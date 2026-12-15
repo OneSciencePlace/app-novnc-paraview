@@ -1,0 +1,16 @@
+# fluxbox's menu, shipped by the image; ~/.fluxbox/menu includes it. A click
+# on the desktop's background (left or right), or a right click or
+# Control-click on the toolbar at the bottom, opens it; a right click on a
+# window's title bar shows the window's own menu.
+[begin] (ParaView desktop)
+   [exec] (ParaView) {paraview-desktop}
+   [exec] (Terminal) {xterm}
+   [separator]
+   [exec] (Log out) {end-session}
+   [separator]
+   [submenu] (Window manager)
+      [config] (Configure)
+      [workspaces] (Workspaces)
+      [reconfig] (Reconfigure)
+   [end]
+[end]
