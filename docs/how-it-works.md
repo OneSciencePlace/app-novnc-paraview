@@ -48,11 +48,12 @@ Output from each process reaches the job's stderr with a `[name] ` prefix;
 fluxbox's own messages go to `fluxbox.log` in the session directory.
 
 
-**fluxbox is the leader, not ParaView.** Logging out is fluxbox's Exit,
-reached three ways: **Log out** in the desktop's menu (`end-session`, which
-asks first, then makes the leader quit; its pid is in
-`$OSP_APP_SOCK_DIR/leader.pid`), **Exit** in fluxbox's own menus, and
-Ctrl+Alt+Delete (fluxbox's default binding). Closing ParaView only closes
+**fluxbox is the leader, not ParaView.** A session ends with `0` four ways:
+**End session** in the box at the bottom right of the page, **Log out** in the
+desktop's menu (`end-session`, which asks first, then asks the supervisor to
+end the session, as the page's End session does: SIGUSR1 to the pid in
+`$OSP_APP_SOCK_DIR/supervisor.pid`), and fluxbox's Exit: **Exit** in fluxbox's
+own menus and Ctrl+Alt+Delete (fluxbox's default binding). Closing ParaView only closes
 ParaView.
 
 ## ParaView in the image

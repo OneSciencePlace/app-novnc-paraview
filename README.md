@@ -63,8 +63,10 @@ ParaView would be very slow.
 - **Closing the tab does not end the session.** Open the same link again and
   your windows are where you left them. This is on purpose: a dropped
   connection should not cost you your work.
-- **To end the session, log out:** **Log out** in the desktop's menu (it asks
-  first). Ctrl+Alt+Del does the same without asking: from noVNC's side menu
+- **To end the session:** **End session** in the box at the bottom right of
+  the page (it asks first; the box also shows the time left), or **Log out**
+  in the desktop's menu (it asks first). Ctrl+Alt+Del does the same without
+  asking: from noVNC's side menu
   (the tab on the left edge, then the extra keys), since your own computer
   may catch it from the keyboard. Save your ParaView state first: logging out
   closes ParaView without asking.

@@ -118,8 +118,9 @@ few seconds later, opening files from the job directory.
 - **The desktop's menu:** right-click (or Control-click) the bar at the
   bottom of the screen. **ParaView** starts ParaView again after it was
   closed, **Terminal** opens a terminal.
-- **To end it,** choose **Log out** in that menu and confirm. Save your
-  ParaView state first. The job then shows Finished.
+- **To end it,** choose **End session** in the box at the bottom right (which
+  also shows the time left), or **Log out** in that menu, and confirm. Save
+  your ParaView state first. The job then shows Finished.
 - **The session also ends** when the job's run time is up, or when you click
   **Terminate Job**.
 
